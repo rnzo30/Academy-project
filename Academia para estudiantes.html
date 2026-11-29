@@ -1,0 +1,701 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Academia para estudiantes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: cuaderno cuadriculado. Barra superior con pestañas, vista central de una columna, panel lateral flotante para formularios del profesor. */
+:root {
+  --bg: #F3F5F9;
+  --surface: #FFFFFF;
+  --ink: #12203A;
+  --muted: #566279;
+  --line: #D6DCE8;
+  --grid: rgba(36, 71, 214, .06);
+  --accent: #2447D6;
+  --accent-ink: #FFFFFF;
+  --hl: #FFD84D;
+  --hl-ink: #12203A;
+  --ok: #17794F;
+  --ok-bg: #E2F4EA;
+  --bad: #B8322A;
+  --bad-bg: #FBE6E3;
+  --warn-bg: #FFF3C9;
+  --c-qui: #17794F;
+  --c-fis: #2447D6;
+  --c-mat: #B72E63;
+  --c-ing: #0E7C86;
+  --c-bio: #9A5B0B;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1425; --surface: #151D33; --ink: #E9EEF8; --muted: #9AA7C0; --line: #27314B;
+    --grid: rgba(124, 155, 255, .07); --accent: #7F9CFF; --accent-ink: #0D1425; --hl: #F2C94C; --hl-ink: #12203A;
+    --ok: #55C98F; --ok-bg: #12301F; --bad: #FF8378; --bad-bg: #38191A; --warn-bg: #3A3213;
+    --c-qui: #55C98F; --c-fis: #7F9CFF; --c-mat: #F277A3; --c-ing: #4FD1D9; --c-bio: #E0A64A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1425; --surface: #151D33; --ink: #E9EEF8; --muted: #9AA7C0; --line: #27314B;
+  --grid: rgba(124, 155, 255, .07); --accent: #7F9CFF; --accent-ink: #0D1425; --hl: #F2C94C; --hl-ink: #12203A;
+  --ok: #55C98F; --ok-bg: #12301F; --bad: #FF8378; --bad-bg: #38191A; --warn-bg: #3A3213;
+  --c-qui: #55C98F; --c-fis: #7F9CFF; --c-mat: #F277A3; --c-ing: #4FD1D9; --c-bio: #E0A64A; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font: 400 16px/1.55 var(--font-body);
+  padding-block: 16px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.7rem); font-weight: 800; }
+h2 { font-size: 1.3rem; font-weight: 800; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+h1:focus { outline: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+a { color: var(--accent); font-weight: 500; }
+.muted { color: var(--muted); }
+.small { font-size: .86rem; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font: 800 1.2rem var(--font-display); }
+.brand i { width: 26px; height: 26px; border: 2.5px solid var(--ink); border-radius: 6px; position: relative; background: var(--surface); }
+.brand i::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 4px; height: 6px; background: var(--hl); }
+.role { font-size: .75rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--hl); color: var(--hl-ink); letter-spacing: .03em; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; max-width: 100%; }
+.tab { border: 0; background: transparent; padding: 8px 14px; border-radius: 8px; font-weight: 500; font-size: .93rem; white-space: nowrap; color: var(--muted); min-height: 40px; }
+.tab:hover { color: var(--ink); }
+.tab[aria-current="page"] { background: var(--ink); color: var(--bg); }
+
+.banner { border-radius: 10px; padding: 10px 14px; background: var(--warn-bg); font-size: .92rem; }
+.banner[hidden] { display: none; }
+
+.hl { background: linear-gradient(transparent 62%, var(--hl) 62% 92%, transparent 92%); }
+.hero { display: flex; flex-direction: column; gap: 10px; }
+.lead { color: var(--muted); max-width: 62ch; font-size: 1.03rem; }
+.section { display: flex; flex-direction: column; gap: 14px; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.course { border-top: 5px solid var(--cc); }
+.eyebrow { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+
+.btn { border: 1.5px solid var(--ink); background: var(--surface); border-radius: 10px; padding: 9px 16px; font-weight: 600; font-size: .94rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; color: var(--ink); }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.ghost { border-color: var(--line); }
+.btn.danger { border-color: var(--bad); color: var(--bad); }
+.btn.sm { min-height: 36px; padding: 5px 12px; font-size: .86rem; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; font-weight: 600; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.course-chip { color: var(--cc); border-color: var(--cc); }
+.chip.ok { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+.chip.warn { background: var(--hl); color: var(--hl-ink); border-color: transparent; }
+.chip.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+.chip.live { background: var(--bad); color: var(--bg); border-color: transparent; }
+
+.meter { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; }
+.meter b { width: 7px; background: var(--line); border-radius: 2px; }
+.meter b:nth-child(1) { height: 7px; } .meter b:nth-child(2) { height: 12px; } .meter b:nth-child(3) { height: 18px; }
+.meter b.on { background: var(--cc, var(--accent)); }
+.bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--cc, var(--accent)); }
+
+.next { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--hl); border-radius: 14px; padding: 20px; display: flex; gap: 16px 24px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.next .info { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.when { font: 800 1.5rem/1.1 var(--font-display); }
+
+.day { display: flex; flex-direction: column; gap: 10px; }
+.day > h3 { font-size: .95rem; color: var(--muted); font-weight: 600; text-transform: capitalize; }
+.klass { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; gap: 14px 18px; flex-wrap: wrap; align-items: center; }
+.klass .hour { font: 800 1.2rem var(--font-display); font-variant-numeric: tabular-nums; min-width: 4.5rem; }
+.klass .info { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.klass .notes { color: var(--muted); font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.filters { display: flex; gap: 10px; flex-wrap: wrap; }
+.filters select { background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; min-height: 42px; max-width: 100%; }
+
+.practice { border-left: 5px solid var(--cc); }
+.practice .head { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; }
+.practice .desc { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch; }
+.files { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; padding: 7px 12px; font-size: .88rem; font-weight: 500; min-height: 40px; color: var(--muted); }
+.seg button + button { border-left: 1.5px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
+.seg.mood button[aria-pressed="true"] { background: var(--ok); color: var(--bg); }
+.tools { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; }
+
+.level { display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--line); }
+.level .info { flex: 1 1 200px; min-width: 0; }
+.tip { background: var(--warn-bg); border-radius: 10px; padding: 10px 14px; font-size: .92rem; }
+.empty { border: 2px dashed var(--line); border-radius: 14px; padding: 28px 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.empty h3 { font-size: 1.15rem; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: top; }
+th { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+
+#sheet { position: fixed; inset: 0; z-index: 20; background: rgba(8, 14, 28, .6); display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding-block: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+#sheet[hidden] { display: none; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 14px; margin-block: auto; }
+form { display: flex; flex-direction: column; gap: 14px; }
+.f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.f label { font-size: .85rem; font-weight: 600; }
+.f input, .f select, .f textarea { background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 12px; min-height: 44px; width: 100%; }
+.f textarea { min-height: 96px; resize: vertical; }
+.f small { color: var(--muted); font-size: .8rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 460px) { .two { grid-template-columns: 1fr; } }
+.err { color: var(--bad); font-size: .9rem; font-weight: 500; }
+.filechip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 8px; padding: 3px 4px 3px 10px; font-size: .84rem; }
+.filechip button { border: 0; background: transparent; padding: 2px 8px; font-size: 1rem; line-height: 1; color: var(--bad); min-height: 28px; }
+.welcome { max-width: 520px; margin: 24px auto 0; display: flex; flex-direction: column; gap: 16px; }
+.welcome .card { padding: 22px; }
+.foot { font-size: .86rem; color: var(--muted); overflow-wrap: anywhere; }
+.linkbtn { border: 0; background: none; padding: 10px 6px; color: var(--accent); font-weight: 600; text-decoration: underline; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><i></i>Academia <span class="role" id="role" hidden>Profesor</span></div>
+    <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
+  </header>
+  <div class="banner" id="banner" role="status" hidden></div>
+  <main id="view"></main>
+  <footer class="foot" id="foot" hidden></footer>
+</div>
+<div id="sheet" hidden></div>
+
+<script>
+/* ---------- Catálogo ---------- */
+const LEVELS = ['Básico', 'Intermedio', 'Avanzado'];
+const GROUPS = { quimica: { name: 'Química', v: '--c-qui' }, fisica: { name: 'Física', v: '--c-fis' }, biologia: { name: 'Biología', v: '--c-bio' }, matematica: { name: 'Matemática', v: '--c-mat' }, ingles: { name: 'Inglés', v: '--c-ing' } };
+const COURSES = [
+  { id: 'quimica', name: 'Química', group: 'quimica' },
+  { id: 'fisica', name: 'Física', group: 'fisica' },
+  { id: 'biologia', name: 'Biología', group: 'biologia' },
+  { id: 'algebra', name: 'Álgebra', group: 'matematica' },
+  { id: 'aritmetica', name: 'Aritmética', group: 'matematica' },
+  { id: 'geometria', name: 'Geometría', group: 'matematica' },
+  { id: 'razonamiento', name: 'Razonamiento Matemático', group: 'matematica' },
+  { id: 'ingles', name: 'Inglés', group: 'ingles' }
+];
+const course = id => COURSES.find(c => c.id === id);
+const cvar = id => `var(${GROUPS[(course(id) || {}).group] ? GROUPS[course(id).group].v : '--accent'})`;
+const cname = id => { const c = course(id); return c ? (c.group === 'matematica' ? 'Matemática · ' + c.name : c.name) : 'Curso'; };
+const courseOptions = (sel, all) => {
+  const o = (c) => `<option value="${c.id}"${sel === c.id ? ' selected' : ''}>${c.name}</option>`;
+  const g = name => COURSES.filter(c => c.group === name);
+  return (all ? `<option value="">Todos los cursos</option>` : '') + ['quimica', 'fisica', 'biologia'].map(n => g(n).map(o).join('')).join('') +
+    `<optgroup label="Matemática">${g('matematica').map(o).join('')}</optgroup>` + g('ingles').map(o).join('');
+};
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = u => { try { const x = new URL(String(u).trim()); return x.protocol === 'https:' ? x.href : null; } catch (e) { return null; } };
+const platform = u => { const h = (safeUrl(u) ? new URL(u).hostname : ''); return /meet\.google/.test(h) ? 'Google Meet' : /zoom\./.test(h) ? 'Zoom' : /teams\./.test(h) ? 'Teams' : 'Enlace'; };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const pad = n => String(n).padStart(2, '0');
+const toInput = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmtDay = d => cap(d.toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' }));
+const fmtHour = d => d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', hour12: false });
+const meter = (n, color) => `<span class="meter" ${color ? `style="--cc:${color}"` : ''} aria-hidden="true">${[1, 2, 3].map(i => `<b class="${i <= n ? 'on' : ''}"></b>`).join('')}</span>`;
+const rel = ms => { const m = Math.round(ms / 60000); if (m < 1) return 'ahora'; if (m < 60) return `en ${m} min`; const h = Math.round(m / 60); if (h < 24) return `en ${h} h`; const d = Math.round(h / 24); return `en ${d} ${d === 1 ? 'día' : 'días'}`; };
+function dueInfo(str) {
+  if (!str) return null;
+  const diff = Math.round((new Date(str + 'T00:00') - new Date(ymd(new Date()) + 'T00:00')) / 864e5);
+  const date = new Date(str + 'T00:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'short' });
+  if (diff < 0) return { t: `Venció el ${date}`, c: 'bad', late: true };
+  if (diff === 0) return { t: 'Vence hoy', c: 'warn' };
+  if (diff <= 3) return { t: `Vence en ${diff} ${diff === 1 ? 'día' : 'días'}`, c: 'warn' };
+  return { t: `Entrega el ${date}`, c: '' };
+}
+
+/* ---------- Estado ---------- */
+const S = { tab: 'inicio', classes: [], practices: [], mine: {}, all: {}, db: null, user: null, uid: null, canEdit: false, canWrite: null,
+  readonly: false, loaded: { c: false, p: false }, filters: { course: '', level: '', estado: '' }, showPast: false, sheet: null, note: '', timeout: false };
+let writeQueue = Promise.resolve();
+S.perfil = null; S.perfiles = {}; S.perfilReady = false; S.perfilErr = false; S.editEmail = false;
+const SALT = 'academia-2026:';
+const HASH_ESTUDIANTE = '7fe8c8f52894c336fa9374a7a0c6dc7ab863a641aa0a6d998bdabd24c7afa4ad';
+const HASH_PROFESOR = '1f32a7d1257d7117ed0db4638e85570dae5dc6e6f7f6ffe6ead9b9790899e53b';
+const sha256 = async t => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let regFails = 0, teacherSubs = false;
+const needGate = () => !!(S.db && S.uid && !S.readonly && S.perfilReady && !S.perfilErr && (S.editEmail || !(S.perfil && S.perfil.nombre && S.perfil.rol)));
+let viewToken = 0;
+
+/* ---------- Progreso ---------- */
+function levelsFor(items, cid) {
+  return [0, 1, 2].map(l => {
+    const ps = S.practices.filter(p => p.curso === cid && p.nivel === l);
+    const done = ps.filter(p => items[p.id] && items[p.id].s === 'hecha');
+    const good = done.filter(p => items[p.id].a === 'bien' || items[p.id].a === 'domino');
+    return { l, total: ps.length, done: done.length, good: good.length, ok: ps.length > 0 && done.length === ps.length && good.length >= Math.ceil(ps.length / 2) };
+  });
+}
+function summary(items, cid) {
+  const lv = levelsFor(items, cid), withP = lv.filter(x => x.total > 0);
+  const cur = withP.find(x => !x.ok);
+  const doubts = S.practices.filter(p => p.curso === cid && items[p.id] && items[p.id].s === 'hecha' && items[p.id].a === 'dudas').length;
+  return { lv, total: lv.reduce((n, x) => n + x.total, 0), done: lv.reduce((n, x) => n + x.done, 0), supered: lv.filter(x => x.ok).length,
+    current: cur ? cur.l : (withP.length ? withP[withP.length - 1].l : null), complete: withP.length > 0 && !cur, doubts };
+}
+
+function saveItems(items) {
+  S.mine = items; render();
+  const ref = S.db.doc('progreso/' + S.uid), body = JSON.parse(JSON.stringify(items));
+  writeQueue = writeQueue.then(() => ref.set({ items: body })).catch(e => {
+    if (e && e.code === 'invalid_argument') { S.readonly = true; S.note = 'No pudimos guardar tu avance: tu cuenta tiene acceso de solo lectura. Pide al profesor que te comparta como colaborador.'; }
+    else S.note = 'No pudimos guardar tu avance. Intenta de nuevo.';
+    updateBanner(); render();
+  });
+}
+function setStatus(pid, s) {
+  const items = JSON.parse(JSON.stringify(S.mine));
+  if (s === 'pendiente') delete items[pid];
+  else { items[pid] = Object.assign({}, items[pid], { s, t: Date.now() }); if (s !== 'hecha') delete items[pid].a; }
+  saveItems(items);
+}
+function setMood(pid, a) {
+  const items = JSON.parse(JSON.stringify(S.mine));
+  if (!items[pid]) return;
+  items[pid].a = a; items[pid].t = Date.now(); saveItems(items);
+}
+
+/* ---------- Pestañas y avisos ---------- */
+function tabsList() {
+  const t = [['inicio', 'Inicio'], ['clases', 'Clases'], ['practicas', 'Prácticas']];
+  t.push(S.canEdit ? ['estudiantes', 'Estudiantes'] : ['avance', 'Mi avance']);
+  return t;
+}
+function updateBanner() {
+  const b = $('#banner');
+  let msg = S.note;
+  if (!msg && !S.db && S.ready) msg = 'Inicia sesión con tu cuenta para ver las clases y las prácticas.';
+  if (!msg && S.readonly) msg = 'Tienes acceso de solo lectura. Pide al profesor que te comparta como colaborador para guardar tu avance.';
+  if (!msg && S.timeout && !(S.loaded.c && S.loaded.p)) msg = 'Todavía no se pueden cargar los datos. Revisa tu conexión; seguimos intentando.';
+  b.hidden = !msg; b.textContent = msg || '';
+}
+
+/* ---------- Vistas ---------- */
+const loading = () => !(S.loaded.c && S.loaded.p) && S.db ? '<p class="muted">Cargando…</p>' : '';
+
+function nextClass() {
+  const now = Date.now();
+  return S.classes.map(c => ({ c, s: new Date(c.inicio).getTime(), e: new Date(c.inicio).getTime() + (c.dur || 90) * 60000 }))
+    .filter(x => x.e >= now).sort((a, b) => a.s - b.s)[0];
+}
+function classActions(c) {
+  const u = safeUrl(c.enlace);
+  return `${u ? `<a class="btn primary" href="${esc(u)}" target="_blank" rel="noopener">Unirse (${esc(platform(u))})</a>` : ''}
+  ${S.canEdit ? `<button class="btn ghost sm" data-act="edit-class" data-id="${esc(c.id)}">Editar</button>` : ''}`;
+}
+
+function viewHome() {
+  const n = nextClass(), now = Date.now();
+  let nextHtml;
+  if (n) {
+    const c = n.c, live = n.s <= now;
+    nextHtml = `<div class="next" style="--cc:${cvar(c.curso)}">
+      <div class="info"><span class="row">${live ? '<span class="chip live">En vivo ahora</span>' : '<span class="eyebrow">Próxima clase</span>'}<span class="chip course-chip" style="--cc:${cvar(c.curso)}">${esc(cname(c.curso))}</span></span>
+      <div class="when">${esc(fmtDay(new Date(c.inicio)))} · ${esc(fmtHour(new Date(c.inicio)))}</div>
+      <p><b>${esc(c.tema)}</b> <span class="muted">${live ? '' : esc(rel(n.s - now))}</span></p></div>
+      <div class="row">${classActions(c)}</div></div>`;
+  } else {
+    nextHtml = `<div class="empty"><h3>No hay clases programadas</h3>
+      <p class="muted">${S.canEdit ? 'Programa la primera clase con su enlace de Meet o Zoom y los estudiantes la verán aquí.' : 'Cuando el profesor programe una clase, aparecerá aquí con su enlace para unirte.'}</p>
+      ${S.canEdit ? '<button class="btn primary" data-act="new-class">Programar clase</button>' : ''}</div>`;
+  }
+  const pend = S.practices.filter(p => !(S.mine[p.id] && S.mine[p.id].s === 'hecha'))
+    .sort((a, b) => (a.entrega || '9999').localeCompare(b.entrega || '9999') || (b.creado || 0) - (a.creado || 0)).slice(0, 3);
+  const pendHtml = S.canEdit ? '' : `<section class="section"><div class="sec-head"><h2>Para hacer ahora</h2><button class="btn ghost sm" data-act="tab" data-t="practicas">Ver todas</button></div>
+    ${pend.length ? pend.map(p => practiceCard(p, true)).join('') : `<div class="empty"><h3>${S.practices.length ? 'Todo al día' : 'Aún no hay prácticas'}</h3><p class="muted">${S.practices.length ? 'Marcaste todas las prácticas como hechas.' : 'Las prácticas de clase aparecerán aquí cuando el profesor las suba.'}</p></div>`}</section>`;
+  const cards = COURSES.map(c => {
+    const cc = cvar(c.id);
+    const pub = S.practices.filter(p => p.curso === c.id).length;
+    let body;
+    if (S.canEdit) {
+      const up = S.classes.filter(k => k.curso === c.id && new Date(k.inicio).getTime() + (k.dur || 90) * 60000 >= now).length;
+      body = `<p class="small muted">${pub} ${pub === 1 ? 'práctica publicada' : 'prácticas publicadas'} · ${up} ${up === 1 ? 'clase próxima' : 'clases próximas'}</p>`;
+    } else {
+      const sm = summary(S.mine, c.id);
+      body = `<div class="row">${meter(sm.supered, cc)}<span class="small">${sm.total ? (sm.complete ? 'Completaste todos los niveles' : `Nivel actual: <b>${LEVELS[sm.current]}</b>`) : 'Sin prácticas todavía'}</span></div>
+        <div class="bar"><span style="width:${sm.total ? sm.done / sm.total * 100 : 0}%"></span></div>
+        <p class="small muted">${sm.done} de ${sm.total} prácticas hechas</p>`;
+    }
+    return `<article class="card course" style="--cc:${cc}"><span class="eyebrow">${c.group === 'matematica' ? 'Matemática' : 'Curso'}</span><h3>${c.name}</h3>${body}
+      <div class="row"><button class="btn ghost sm" data-act="to-practicas" data-c="${c.id}">Ver prácticas</button></div></article>`;
+  }).join('');
+  return `<section class="hero"><h1 tabindex="-1">Clases en vivo, práctica en casa y <span class="hl">avance a tu ritmo.</span></h1>
+    <p class="lead">${S.canEdit ? 'Programa tus clases con el enlace de Meet o Zoom y sube aquí las prácticas que trabajas en clase.' : 'Únete a tus clases, descarga las prácticas y marca lo que ya dominas para pasar al siguiente nivel.'}</p>
+    ${S.canEdit ? '<div class="row"><button class="btn primary" data-act="new-class">Programar clase</button><button class="btn" data-act="new-practice">Subir práctica</button></div>' : ''}</section>
+    ${loading()}<section class="section">${nextHtml}</section>${pendHtml}
+    <section class="section"><h2>Cursos</h2><div class="grid">${cards}</div></section>`;
+}
+
+function viewClases() {
+  const now = Date.now();
+  const all = S.classes.map(c => ({ c, s: new Date(c.inicio).getTime(), e: new Date(c.inicio).getTime() + (c.dur || 90) * 60000 }));
+  const up = all.filter(x => x.e >= now).sort((a, b) => a.s - b.s);
+  const past = all.filter(x => x.e < now).sort((a, b) => b.s - a.s);
+  const group = list => {
+    const days = []; list.forEach(x => { const k = fmtDay(new Date(x.c.inicio)); let d = days.find(y => y.k === k); if (!d) days.push(d = { k, items: [] }); d.items.push(x); });
+    return days.map(d => `<div class="day"><h3>${esc(d.k)}</h3>${d.items.map(x => klass(x, now)).join('')}</div>`).join('');
+  };
+  const empty = `<div class="empty"><h3>No hay clases programadas</h3><p class="muted">${S.canEdit ? 'Programa una clase y pega el enlace de Meet o Zoom. Puedes repetirla cada semana.' : 'El profesor publicará aquí el horario y el enlace de cada clase.'}</p>${S.canEdit ? '<button class="btn primary" data-act="new-class">Programar clase</button>' : ''}</div>`;
+  return `<section class="hero"><h1 tabindex="-1">Clases</h1><p class="lead">Las clases se dan por videollamada. Entra con el botón Unirse a la hora indicada (hora de tu dispositivo).</p>
+    ${S.canEdit ? '<div class="row"><button class="btn primary" data-act="new-class">Programar clase</button></div>' : ''}</section>
+    ${loading()}<section class="section"><h2>Próximas</h2>${up.length ? group(up) : empty}</section>
+    ${past.length ? `<section class="section"><div class="sec-head"><h2>Anteriores</h2><button class="btn ghost sm" data-act="toggle-past">${S.showPast ? 'Ocultar' : `Mostrar (${past.length})`}</button></div>${S.showPast ? group(past) : ''}</section>` : ''}`;
+}
+function klass(x, now) {
+  const c = x.c, live = x.s <= now && x.e >= now, d = new Date(c.inicio);
+  return `<article class="klass" style="--cc:${cvar(c.curso)}"><div class="hour">${esc(fmtHour(d))}</div>
+    <div class="info"><span class="row"><span class="chip course-chip">${esc(cname(c.curso))}</span>${live ? '<span class="chip live">En vivo ahora</span>' : ''}<span class="chip">${c.dur || 90} min</span></span>
+    <h3>${esc(c.tema)}</h3>${c.notas ? `<p class="notes">${esc(c.notas)}</p>` : ''}</div>
+    <div class="row">${x.e >= now || S.canEdit ? classActions(c) : ''}</div></article>`;
+}
+
+function practiceCard(p, compact) {
+  const cc = cvar(p.curso), st = S.mine[p.id] || {}, due = dueInfo(p.entrega), files = p.archivos || [];
+  const url = safeUrl(p.enlace);
+  const doneN = S.canEdit ? Object.values(S.all).filter(d => d && d.items && d.items[p.id] && d.items[p.id].s === 'hecha').length : 0;
+  const canMark = S.uid && !S.canEdit && !S.readonly;
+  const mark = canMark ? `<div class="tools"><div class="seg" role="group" aria-label="Estado de la práctica">
+      ${[['pendiente', 'Pendiente'], ['proceso', 'En proceso'], ['hecha', 'Hecha']].map(([k, l]) => `<button data-act="status" data-id="${esc(p.id)}" data-s="${k}" aria-pressed="${(st.s || 'pendiente') === k}">${l}</button>`).join('')}</div>
+      ${st.s === 'hecha' ? `<div class="row"><span class="small muted">¿Cómo te fue?</span><div class="seg mood" role="group" aria-label="Cómo te fue">${[['dudas', 'Me costó'], ['bien', 'Bien'], ['domino', 'Lo domino']].map(([k, l]) => `<button data-act="mood" data-id="${esc(p.id)}" data-a="${k}" aria-pressed="${st.a === k}">${l}</button>`).join('')}</div></div>` : ''}</div>` : '';
+  const teacher = S.canEdit ? `<div class="tools"><span class="small muted">${doneN} ${doneN === 1 ? 'estudiante la marcó' : 'estudiantes la marcaron'} como hecha</span><span class="row"><button class="btn ghost sm" data-act="edit-practice" data-id="${esc(p.id)}">Editar</button></span></div>` : '';
+  return `<article class="card practice" style="--cc:${cc}"><div class="head"><span class="chip course-chip">${esc(cname(p.curso))}</span>
+    <span class="row">${meter(p.nivel + 1, cc)}<span class="small">${LEVELS[p.nivel]}</span></span>
+    ${due && !(st.s === 'hecha') ? `<span class="chip ${due.c}">${esc(due.t)}</span>` : ''}${st.s === 'hecha' ? '<span class="chip ok">Hecha</span>' : ''}</div>
+    <div><h3>${esc(p.titulo)}</h3>${p.tema ? `<p class="small muted">Tema: ${esc(p.tema)}</p>` : ''}</div>
+    ${p.desc && !compact ? `<p class="desc">${esc(p.desc)}</p>` : ''}
+    ${files.length || url ? `<div class="files">${files.map(f => `<a class="btn sm" href="/_blob/${esc(f.id)}" target="_blank" rel="noopener">Abrir ${esc(f.name)}</a>`).join('')}${url ? `<a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener">Abrir enlace</a>` : ''}</div>` : ''}
+    ${compact ? '' : mark}${compact && canMark ? `<div class="row"><button class="btn ghost sm" data-act="to-practicas" data-c="${esc(p.curso)}">Abrir práctica</button></div>` : ''}${teacher}</article>`;
+}
+
+function viewPracticas() {
+  const f = S.filters;
+  let list = S.practices.filter(p => (!f.course || p.curso === f.course) && (f.level === '' || p.nivel === +f.level));
+  if (f.estado && !S.canEdit) list = list.filter(p => { const h = S.mine[p.id] && S.mine[p.id].s === 'hecha'; return f.estado === 'hechas' ? h : !h; });
+  list.sort((a, b) => (b.creado || 0) - (a.creado || 0));
+  const sel = (id, label, opts) => `<select id="${id}" aria-label="${label}">${opts}</select>`;
+  const filters = `<div class="filters">${sel('f-course', 'Curso', courseOptions(f.course, true))}
+    ${sel('f-level', 'Nivel', `<option value="">Todos los niveles</option>${LEVELS.map((l, i) => `<option value="${i}"${f.level !== '' && +f.level === i ? ' selected' : ''}>${l}</option>`).join('')}`)}
+    ${S.canEdit ? '' : sel('f-estado', 'Estado', `<option value="">Todas</option><option value="pendientes"${f.estado === 'pendientes' ? ' selected' : ''}>Pendientes</option><option value="hechas"${f.estado === 'hechas' ? ' selected' : ''}>Hechas</option>`)}</div>`;
+  const empty = S.practices.length
+    ? `<div class="empty"><h3>No hay prácticas con esos filtros</h3><button class="btn ghost sm" data-act="clear-filters">Quitar filtros</button></div>`
+    : `<div class="empty"><h3>Aún no hay prácticas</h3><p class="muted">${S.canEdit ? 'Sube la práctica que trabajaste en clase (PDF o foto) y elige su curso y nivel.' : 'Las prácticas de clase aparecerán aquí cuando el profesor las suba.'}</p>${S.canEdit ? '<button class="btn primary" data-act="new-practice">Subir práctica</button>' : ''}</div>`;
+  return `<section class="hero"><h1 tabindex="-1">Prácticas</h1><p class="lead">Ejercicios trabajados en clase, ordenados por curso y nivel. ${S.canEdit ? '' : 'Marca cada una cuando la termines y cuéntanos cómo te fue.'}</p>
+    ${S.canEdit ? '<div class="row"><button class="btn primary" data-act="new-practice">Subir práctica</button></div>' : ''}</section>
+    ${filters}${loading()}<section class="section">${list.length ? list.map(p => practiceCard(p)).join('') : empty}</section>`;
+}
+
+function viewAvance() {
+  const cards = COURSES.map(c => {
+    const cc = cvar(c.id), sm = summary(S.mine, c.id);
+    const rows = sm.lv.map(x => `<div class="level"><span>${meter(x.l + 1, cc)}</span><div class="info"><b>${LEVELS[x.l]}</b><div class="small muted">${x.total ? `${x.done} de ${x.total} hechas · ${x.good} con buen resultado` : 'Sin prácticas en este nivel'}</div></div>
+      ${x.total ? (x.ok ? '<span class="chip ok">Superado</span>' : (sm.current === x.l ? '<span class="chip warn">Nivel actual</span>' : '<span class="chip">Pendiente</span>')) : '<span class="chip">Vacío</span>'}</div>`).join('');
+    let tip = '';
+    if (!sm.total) tip = 'Cuando el profesor suba prácticas de este curso, aquí verás tu nivel.';
+    else if (sm.complete) tip = 'Superaste todos los niveles disponibles. Pregunta a tu profesor por material más avanzado.';
+    else if (sm.current > 0 && sm.lv[sm.current - 1].ok) tip = `Ya superaste ${LEVELS[sm.current - 1]}. Sigue con las prácticas de nivel ${LEVELS[sm.current]}.`;
+    else if (sm.doubts) tip = `Marcaste ${sm.doubts} ${sm.doubts === 1 ? 'práctica' : 'prácticas'} con dudas. Repásalas en clase antes de avanzar.`;
+    else tip = `Termina las prácticas de nivel ${LEVELS[sm.current]} para avanzar.`;
+    return `<article class="card course" style="--cc:${cc}"><span class="eyebrow">${c.group === 'matematica' ? 'Matemática' : 'Curso'}</span><h3>${c.name}</h3>${rows}<p class="tip">${esc(tip)}</p></article>`;
+  }).join('');
+  return `<section class="hero"><h1 tabindex="-1">Mi avance</h1><p class="lead">Superas un nivel cuando haces todas sus prácticas y al menos la mitad te salió bien o la dominas.</p></section>
+    ${loading()}<div class="grid">${cards}</div>`;
+}
+
+async function viewEstudiantes(token) {
+  const rows = Object.keys(S.perfiles).filter(id => (S.perfiles[id] || {}).rol === 'estudiante')
+    .map(id => ({ id, name: S.perfiles[id].nombre || 'Sin nombre', it: (S.all[id] && S.all[id].items) || {} }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  const table = rows.length ? `<div class="scroll"><table><thead><tr><th>Estudiante</th>${COURSES.map(c => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>
+    ${rows.map(r => `<tr><td><b>${esc(r.name)}</b></td>${COURSES.map(c => { const sm = summary(r.it, c.id);
+      return `<td>${sm.total ? `${sm.done}/${sm.total} · ${sm.complete ? 'Completo' : esc(LEVELS[sm.current])}${sm.doubts ? ` <span class="chip bad">${sm.doubts} con dudas</span>` : ''}` : '<span class="muted">–</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`
+    : `<div class="empty"><h3>Aún no hay estudiantes registrados</h3><p class="muted">Cuando tus estudiantes entren con su nombre y la contraseña de estudiantes, aparecerán aquí con las prácticas que lleven hechas, su nivel y quién tiene dudas. Para que puedan guardar su avance, compárteles la página como colaboradores desde el menú Compartir.</p></div>`;
+  return `<section class="hero"><h1 tabindex="-1">Estudiantes</h1><p class="lead">Cada celda muestra prácticas hechas del total y el nivel actual del estudiante en ese curso.</p></section>${table}`;
+}
+
+function viewWelcome() {
+  const editing = !!(S.perfil && S.perfil.nombre);
+  return `<section class="welcome"><div class="brand"><i></i>Academia</div>
+    <h1 tabindex="-1">${editing ? 'Cambiar de cuenta' : 'Bienvenido a Academia'}</h1>
+    <p class="lead">${editing ? 'Escribe tu nombre y la contraseña que te dieron.' : 'Clases por videollamada, prácticas y avance por niveles en Química, Física, Biología, Matemática e Inglés. Para entrar, escribe tu nombre y la contraseña que te dio tu profesor.'}</p>
+    <form id="reg-form" class="card" novalidate>
+      <div class="f"><label for="r-nombre">Nombre y apellido</label>
+        <input id="r-nombre" name="nombre" type="text" autocomplete="name" required maxlength="60" value="${esc(editing ? S.perfil.nombre : '')}" placeholder="Ej. Ana Pérez"></div>
+      <div class="f"><label for="r-pass">Contraseña</label>
+        <input id="r-pass" name="pass" type="password" autocomplete="current-password" required maxlength="60">
+        <small>Los estudiantes usan una contraseña común. Los profesores usan la suya.</small></div>
+      <div class="err" id="r-err" role="alert"></div>
+      <div class="row"><button class="btn primary" type="submit" id="r-ok">Entrar</button>${editing ? '<button class="btn ghost" type="button" data-act="reg-cancel">Cancelar</button>' : ''}</div>
+    </form></section>`;
+}
+async function submitReg(form) {
+  const fd = new FormData(form), nombre = String(fd.get('nombre') || '').trim().replace(/\s+/g, ' '), pass = String(fd.get('pass') || '').trim();
+  const err = $('#r-err'), ok = $('#r-ok');
+  if (nombre.length < 3) { err.textContent = 'Escribe tu nombre y apellido.'; return; }
+  if (!pass) { err.textContent = 'Escribe la contraseña.'; return; }
+  ok.disabled = true; err.textContent = '';
+  let rol = null;
+  try { const h = await sha256(SALT + pass); rol = h === HASH_PROFESOR ? 'profesor' : h === HASH_ESTUDIANTE ? 'estudiante' : null; }
+  catch (e) { ok.disabled = false; err.textContent = 'Este navegador no puede verificar la contraseña. Prueba con otro.'; return; }
+  if (!rol) { regFails++; await sleep(Math.min(regFails, 5) * 800); ok.disabled = false; err.textContent = 'La contraseña no es correcta.'; return; }
+  regFails = 0;
+  try {
+    const creado = (S.perfil && S.perfil.creado) || Date.now();
+    await S.db.doc('perfiles/' + S.uid).set({ nombre, rol, creado });
+    S.perfil = { nombre, rol, creado }; S.canEdit = rol === 'profesor'; if (S.canEdit) teacherSubscribe();
+    S.editEmail = false; $('#view').dataset.welcome = ''; go('inicio');
+  } catch (e) {
+    ok.disabled = false;
+    err.textContent = e && e.code === 'invalid_argument' ? 'Tu cuenta no puede guardar datos. Pide al profesor que te comparta como colaborador.' : 'No se pudo guardar. Intenta de nuevo.';
+  }
+}
+function teacherSubscribe() {
+  if (teacherSubs || !S.db) return; teacherSubs = true;
+  S.db.collection('progreso').onSnapshot(snap => { S.all = {}; snap.docs.forEach(d => { S.all[d.id] = d.data(); }); render(); }, () => {});
+  S.db.collection('perfiles').onSnapshot(snap => { S.perfiles = {}; snap.docs.forEach(d => { S.perfiles[d.id] = d.data(); }); render(); }, () => {});
+}
+
+/* ---------- Render ---------- */
+async function render() {
+  const token = ++viewToken;
+  $('#role').hidden = !S.canEdit;
+  if (S.db && S.uid && !S.readonly && !S.perfilReady) { $('#tabs').innerHTML = ''; $('.top').hidden = true; $('#view').innerHTML = '<p class="muted">Cargando…</p>'; $('#foot').hidden = true; return; }
+  if (needGate()) {
+    $('#tabs').innerHTML = ''; $('#foot').hidden = true; $('.top').hidden = true;
+    if ($('#view').dataset.welcome !== '1') { $('#view').innerHTML = viewWelcome(); $('#view').dataset.welcome = '1'; const i = $('#r-nombre'); if (i) i.focus({ preventScroll: true }); }
+    return;
+  }
+  $('#view').dataset.welcome = ''; $('.top').hidden = false;
+  const tabs = tabsList();
+  if (!tabs.some(t => t[0] === S.tab)) S.tab = 'inicio';
+  $('#tabs').innerHTML = tabs.map(([k, l]) => `<button class="tab" data-act="tab" data-t="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${l}</button>`).join('');
+  updateBanner();
+  const keep = document.activeElement && document.activeElement.id;
+  let html;
+  if (S.tab === 'clases') html = viewClases();
+  else if (S.tab === 'practicas') html = viewPracticas();
+  else if (S.tab === 'avance') html = viewAvance();
+  else if (S.tab === 'estudiantes') html = await viewEstudiantes(token);
+  else html = viewHome();
+  if (html == null || token !== viewToken) return;
+  $('#view').innerHTML = html;
+  if (keep && $('#' + keep)) $('#' + keep).focus();
+  const foot = $('#foot');
+  if (S.uid && S.perfil && S.perfil.nombre) { foot.innerHTML = `Sesión: <b>${esc(S.perfil.nombre)}</b> (${S.perfil.rol === 'profesor' ? 'Profesor' : 'Estudiante'}) · <button class="linkbtn" data-act="edit-email">Cambiar de cuenta</button>`; foot.hidden = false; }
+  else foot.hidden = true;
+}
+function go(tab, focusTitle = true) {
+  S.tab = tab;
+  if (location.hash !== '#' + tab) { try { history.replaceState(null, '', '#' + tab); } catch (e) { location.hash = tab; } }
+  render().then(() => { if (focusTitle) { window.scrollTo(0, 0); const h = $('#view h1'); if (h) h.focus({ preventScroll: true }); } });
+}
+
+/* ---------- Panel del profesor ---------- */
+const field = (id, label, input, hint) => `<div class="f"><label for="${id}">${label}</label>${input}${hint ? `<small>${hint}</small>` : ''}</div>`;
+function openSheet(sheet) { S.sheet = sheet; drawSheet(); }
+function closeSheet() { S.sheet = null; const el = $('#sheet'); el.hidden = true; el.innerHTML = ''; }
+function drawSheet() {
+  const sh = S.sheet, el = $('#sheet'); if (!sh) return closeSheet();
+  let inner = '';
+  if (sh.type === 'class') {
+    const c = sh.data || {};
+    const start = c.inicio ? toInput(new Date(c.inicio)) : '';
+    inner = `<h2>${c.id ? 'Editar clase' : 'Programar clase'}</h2>
+    <form id="class-form" novalidate>
+      ${field('k-curso', 'Curso', `<select id="k-curso" name="curso">${courseOptions(c.curso || 'quimica')}</select>`)}
+      ${field('k-tema', 'Tema de la clase', `<input id="k-tema" name="tema" type="text" required maxlength="120" value="${esc(c.tema || '')}" placeholder="Ej. Ecuaciones lineales">`)}
+      <div class="two">${field('k-inicio', 'Fecha y hora', `<input id="k-inicio" name="inicio" type="datetime-local" required value="${esc(start)}">`)}
+      ${field('k-dur', 'Duración (minutos)', `<input id="k-dur" name="dur" type="number" min="15" max="360" step="5" value="${c.dur || 90}">`)}</div>
+      ${field('k-enlace', 'Enlace de Meet o Zoom', `<input id="k-enlace" name="enlace" type="url" required value="${esc(c.enlace || '')}" placeholder="https://meet.google.com/...">`, 'Debe empezar con https://')}
+      ${c.id ? '' : field('k-rep', 'Repetir cada semana', `<input id="k-rep" name="rep" type="number" min="1" max="16" value="1">`, 'Número de clases: 1 crea solo esta. Con 8 se crean 8 clases semanales con el mismo enlace.')}
+      ${field('k-notas', 'Notas para los estudiantes (opcional)', `<textarea id="k-notas" name="notas" maxlength="600">${esc(c.notas || '')}</textarea>`)}
+      <div class="err" id="sheet-err" role="alert"></div>
+      <div class="row"><button class="btn primary" type="submit" id="sheet-ok">${c.id ? 'Guardar cambios' : 'Programar'}</button><button class="btn ghost" type="button" data-act="close">Cancelar</button>
+      ${c.id ? '<button class="btn danger" type="button" data-act="ask-del">Eliminar clase</button>' : ''}</div>
+    </form>`;
+  } else if (sh.type === 'practice') {
+    const p = sh.data || {};
+    inner = `<h2>${p.id ? 'Editar práctica' : 'Subir práctica'}</h2>
+    <form id="practice-form" novalidate>
+      <div class="two">${field('p-curso', 'Curso', `<select id="p-curso" name="curso">${courseOptions(p.curso || 'quimica')}</select>`)}
+      ${field('p-nivel', 'Nivel', `<select id="p-nivel" name="nivel">${LEVELS.map((l, i) => `<option value="${i}"${(p.nivel || 0) === i ? ' selected' : ''}>${l}</option>`).join('')}</select>`)}</div>
+      ${field('p-titulo', 'Título', `<input id="p-titulo" name="titulo" type="text" required maxlength="120" value="${esc(p.titulo || '')}" placeholder="Ej. Práctica 3: sistemas de ecuaciones">`)}
+      ${field('p-tema', 'Tema (opcional)', `<input id="p-tema" name="tema" type="text" maxlength="120" value="${esc(p.tema || '')}">`)}
+      ${field('p-desc', 'Instrucciones (opcional)', `<textarea id="p-desc" name="desc" maxlength="1500">${esc(p.desc || '')}</textarea>`)}
+      ${field('p-entrega', 'Fecha de entrega (opcional)', `<input id="p-entrega" name="entrega" type="date" value="${esc(p.entrega || '')}">`)}
+      <div class="f"><label>Archivos</label><div class="files" id="p-existing">${(sh.files || []).map((f, i) => `<span class="filechip">${esc(f.name)}<button type="button" data-act="rm-file" data-i="${i}" aria-label="Quitar ${esc(f.name)}">×</button></span>`).join('')}</div>
+      ${sh.noAssets ? '<small>Subir archivos no está disponible en tu sesión. Pega un enlace a Drive.</small>' : `<input id="p-files" name="files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.csv,.md,application/pdf,image/*"><small>PDF o fotos de la pizarra, hasta 20 MB cada uno.</small>`}</div>
+      ${field('p-enlace', 'Enlace (opcional)', `<input id="p-enlace" name="enlace" type="url" value="${esc(p.enlace || '')}" placeholder="https://drive.google.com/...">`, 'Para Word, Excel u otros formatos, súbelos a Drive y pega el enlace.')}
+      <div class="err" id="sheet-err" role="alert"></div>
+      <div class="row"><button class="btn primary" type="submit" id="sheet-ok">${p.id ? 'Guardar cambios' : 'Publicar práctica'}</button><button class="btn ghost" type="button" data-act="close">Cancelar</button>
+      ${p.id ? '<button class="btn danger" type="button" data-act="ask-del">Eliminar práctica</button>' : ''}</div>
+    </form>`;
+  } else if (sh.type === 'confirm') {
+    inner = `<h2>¿Eliminar ${sh.kind === 'class' ? 'esta clase' : 'esta práctica'}?</h2><p class="muted">${sh.kind === 'class' ? 'La clase dejará de verse para los estudiantes.' : 'Se borran la práctica y sus archivos. El avance de los estudiantes en ella ya no se contará.'} No se puede deshacer.</p>
+      <div class="err" id="sheet-err" role="alert"></div>
+      <div class="row"><button class="btn danger" id="sheet-ok" data-act="do-del">Sí, eliminar</button><button class="btn ghost" data-act="back-edit">Cancelar</button></div>`;
+  }
+  el.innerHTML = `<div class="panel" role="dialog" aria-modal="true">${inner}</div>`;
+  el.hidden = false;
+  const first = el.querySelector('input, select, button'); if (first && !el.dataset.opened) first.focus();
+}
+const setErr = m => { const e = $('#sheet-err'); if (e) e.textContent = m || ''; };
+const busy = b => { const ok = $('#sheet-ok'); if (ok) ok.disabled = b; };
+
+async function submitClass(form) {
+  const fd = new FormData(form), c = S.sheet.data || {};
+  const tema = (fd.get('tema') || '').trim(), link = safeUrl(fd.get('enlace') || ''), inicio = fd.get('inicio');
+  if (!tema) return setErr('Escribe el tema de la clase.');
+  if (!inicio || isNaN(new Date(inicio))) return setErr('Elige la fecha y la hora.');
+  if (!link) return setErr('El enlace debe empezar con https:// (por ejemplo, el de Meet o Zoom).');
+  const base = { curso: fd.get('curso'), tema, dur: Math.max(15, Math.min(360, +fd.get('dur') || 90)), enlace: link, notas: (fd.get('notas') || '').trim() };
+  busy(true); setErr('');
+  try {
+    if (c.id) await S.db.doc('clases/' + c.id).set(Object.assign({}, base, { inicio: new Date(inicio).toISOString(), creado: c.creado || Date.now() }));
+    else {
+      const n = Math.max(1, Math.min(16, +fd.get('rep') || 1)), d = new Date(inicio);
+      for (let i = 0; i < n; i++) { const when = new Date(d.getTime()); when.setDate(d.getDate() + 7 * i);
+        await S.db.collection('clases').add(Object.assign({}, base, { inicio: when.toISOString(), creado: Date.now() })); }
+    }
+    closeSheet();
+  } catch (e) { busy(false); setErr(e && e.code === 'quota_exceeded' ? 'Se llenó el espacio de datos de la página.' : 'No se pudo guardar. Intenta de nuevo.'); }
+}
+async function submitPractice(form) {
+  const fd = new FormData(form), p = S.sheet.data || {}, sh = S.sheet;
+  const titulo = (fd.get('titulo') || '').trim(), rawLink = (fd.get('enlace') || '').trim(), link = rawLink ? safeUrl(rawLink) : '';
+  if (!titulo) return setErr('Escribe el título de la práctica.');
+  if (rawLink && !link) return setErr('El enlace debe empezar con https://');
+  const picked = Array.from(form.querySelector('#p-files') ? form.querySelector('#p-files').files : []);
+  busy(true); setErr('');
+  const files = (sh.files || []).slice();
+  try {
+    if (picked.length) {
+      const assets = await claude.use('assets');
+      if (!assets) throw { code: 'no_assets' };
+      for (const f of picked) {
+        setErr(`Subiendo ${f.name}…`);
+        const r = await assets.upload(f);
+        files.push({ id: r.id, name: f.name.length > 40 ? f.name.slice(0, 37) + '…' : f.name });
+      }
+      setErr('');
+    }
+    const doc = { curso: fd.get('curso'), nivel: +fd.get('nivel'), titulo, tema: (fd.get('tema') || '').trim(), desc: (fd.get('desc') || '').trim(),
+      entrega: fd.get('entrega') || '', archivos: files, enlace: link || '', creado: p.creado || Date.now() };
+    if (p.id) await S.db.doc('practicas/' + p.id).set(doc); else await S.db.collection('practicas').add(doc);
+    if (sh.removed && sh.removed.length) { const a = await claude.use('assets'); if (a) for (const id of sh.removed) { try { await a.delete(id); } catch (e) {} } }
+    closeSheet();
+  } catch (e) {
+    busy(false);
+    const m = { unsupported_type: 'Ese formato no se puede subir. Usa PDF o imagen, o pega un enlace de Drive.', too_large: 'Un archivo pesa más de 20 MB.', quota_or_state: 'Se llenó el espacio de archivos de la página.', no_assets: 'Subir archivos no está disponible en tu sesión.' };
+    setErr((e && m[e.code]) || 'No se pudo publicar. Revisa los archivos e intenta de nuevo.');
+  }
+}
+async function doDelete() {
+  const sh = S.sheet; busy(true);
+  try {
+    if (sh.kind === 'class') await S.db.doc('clases/' + sh.data.id).delete();
+    else {
+      const files = sh.data.archivos || [];
+      if (files.length) { const a = await claude.use('assets'); if (a) for (const f of files) { try { await a.delete(f.id); } catch (e) {} } }
+      await S.db.doc('practicas/' + sh.data.id).delete();
+    }
+    closeSheet();
+  } catch (e) { busy(false); setErr('No se pudo eliminar. Intenta de nuevo.'); }
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const a = b.dataset.act, id = b.dataset.id;
+  if (a === 'tab') go(b.dataset.t);
+  else if (a === 'to-practicas') { S.filters.course = b.dataset.c || ''; S.filters.level = ''; S.filters.estado = ''; go('practicas'); }
+  else if (a === 'toggle-past') { S.showPast = !S.showPast; render(); }
+  else if (a === 'clear-filters') { S.filters = { course: '', level: '', estado: '' }; render(); }
+  else if (a === 'status') setStatus(id, b.dataset.s);
+  else if (a === 'mood') setMood(id, b.dataset.a);
+  else if (a === 'new-class') openSheet({ type: 'class', data: null });
+  else if (a === 'edit-class') openSheet({ type: 'class', data: S.classes.find(c => c.id === id) });
+  else if (a === 'new-practice' || a === 'edit-practice') {
+    const p = a === 'edit-practice' ? S.practices.find(x => x.id === id) : null;
+    const assets = await claude.use('assets');
+    openSheet({ type: 'practice', data: p, files: p ? (p.archivos || []).slice() : [], removed: [], noAssets: !assets });
+  }
+  else if (a === 'rm-file') { const sh = S.sheet; const f = sh.files.splice(+b.dataset.i, 1)[0]; sh.removed.push(f.id); const keepForm = readForm(); drawSheet(); restoreForm(keepForm); }
+  else if (a === 'ask-del') { const sh = S.sheet; S.sheet = { type: 'confirm', kind: sh.type === 'class' ? 'class' : 'practice', data: sh.data, back: sh }; drawSheet(); }
+  else if (a === 'back-edit') { S.sheet = S.sheet.back; drawSheet(); }
+  else if (a === 'do-del') doDelete();
+  else if (a === 'close') closeSheet();
+  else if (a === 'edit-email') { S.editEmail = true; $('#view').dataset.welcome = ''; render(); }
+  else if (a === 'reg-cancel') { S.editEmail = false; $('#view').dataset.welcome = ''; render(); }
+});
+function readForm() { const f = $('#sheet form'); if (!f) return null; const o = {}; new FormData(f).forEach((v, k) => { if (typeof v === 'string') o[k] = v; }); return o; }
+function restoreForm(o) { if (!o) return; Object.keys(o).forEach(k => { const el = document.querySelector(`#sheet [name="${k}"]`); if (el && el.type !== 'file') el.value = o[k]; }); }
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'class-form') submitClass(e.target);
+  else if (e.target.id === 'practice-form') submitPractice(e.target);
+  else if (e.target.id === 'reg-form') submitReg(e.target);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'f-course') S.filters.course = t.value; else if (t.id === 'f-level') S.filters.level = t.value; else if (t.id === 'f-estado') S.filters.estado = t.value; else return;
+  render();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet) closeSheet(); });
+$('#sheet').addEventListener('mousedown', e => { if (e.target.id === 'sheet') closeSheet(); });
+window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (tabsList().some(x => x[0] === t) && t !== S.tab) go(t); });
+
+/* ---------- Arranque ---------- */
+(function start() {
+  const t = location.hash.slice(1); if (['inicio', 'clases', 'practicas', 'avance', 'estudiantes'].includes(t)) S.tab = t;
+  render();
+  setInterval(() => { if (!S.sheet) render(); }, 60000);
+  setTimeout(() => { S.timeout = true; updateBanner(); }, 10000);
+  (async () => {
+    try {
+      S.user = await claude.use('user');
+      S.db = await claude.use('db');
+      S.uid = S.user ? await S.user.id() : null;
+      const cw = S.user ? await S.user.can('data.write') : null;
+      S.readonly = cw === false || !S.uid;
+    } catch (e) { S.db = null; }
+    S.ready = true;
+    if (!S.db) { updateBanner(); return render(); }
+    const fail = k => err => { S.loaded[k] = true; S.note = 'No se pudieron cargar los datos.'; updateBanner(); render(); };
+    S.db.collection('clases').onSnapshot(snap => { S.classes = snap.docs.map(d => Object.assign({ id: d.id }, d.data())); S.loaded.c = true; render(); }, fail('c'));
+    S.db.collection('practicas').onSnapshot(snap => { S.practices = snap.docs.map(d => Object.assign({ id: d.id }, d.data())); S.loaded.p = true; render(); }, fail('p'));
+    if (S.uid) S.db.doc('progreso/' + S.uid).onSnapshot(snap => { S.mine = (snap.exists && snap.data().items) || {}; render(); }, () => {});
+    if (S.uid) S.db.doc('perfiles/' + S.uid).onSnapshot(snap => { S.perfil = snap.exists ? snap.data() : null; S.perfilReady = true; S.canEdit = !!(S.perfil && S.perfil.rol === 'profesor'); if (S.canEdit) teacherSubscribe(); render(); }, () => { S.perfilErr = true; S.perfilReady = true; render(); });
+    render();
+  })();
+})();
+</script>
+
+</body></html>
